@@ -1,0 +1,35 @@
+# Implementation roadmap and approval gates
+
+Phases 1 and 2 are approved locally. The [Phase 1 report](PHASE_1_COMPLETION.md) records delivered scope, evidence and deviations from the planning assumptions below. Later phases await founder approval.
+
+| Phase | Prerequisite and work | Exit criteria and evidence | Review owner |
+|---|---|---|---|
+| 0 · Architecture approval | Inspect workspace, brand kit and dashboard reference. Define contracts, workflow, permissions, accounting controls and open decisions. | Twelve planning files plus repository instructions exist. Reviewers can trace a lead to invoice, receipt, GL and report. Protected actions, local evidence and hosting unknowns are identified. Founders authorize the next local phase explicitly. | Four founders |
+| 1 · Private foundation | Approved plan. Local Compose, isolated proxy routes, Vite shell, FastAPI, InnoDB schema/migrations, synthetic bootstrap identities, sessions, CSRF, base audit, policy checks and branded shared components. | Four test founders have separate credentials. Finance seat is singular. Employee admin cannot take it. Deep links, reset/logout and revocation pass. Public fixture routes match baseline. Brand proof and light/dark keyboard login reviewed. | Technical owner + founders |
+| 2 · CRM and sales | Foundation. Leads, pipeline, duplicate review, contacts, clients, enquiries, private attachments, meetings, reminders, search and CSV. | Create and assign a lead, log discovery, change stage, convert, and verify the timeline across refresh and restart. [Acceptance evidence](PHASE_2_COMPLETION.md). | Founders |
+| 3 · Projects and work | Accepted revision and scoped identities. Project conversion, memberships, tasks, milestones, files/quarantine, updates, optional time, internal due jobs and weekly work view. | Concurrent conversion yields one project. A member can move tasks via keyboard, submit daily progress and read their scoped weekly report. A removed member loses search, download and export access. A reminder retry produces one notice. | Delivery founder |
+| 4 · Finance kernel | Foundation plus commercial contracts. Chart, fiscal periods, protected posting gateway, AED journal, audit, idempotency, permissions, opening items, trial balance and GL. | Direct journal DML is denied. Imbalanced and closed-period commands roll back completely. Independent MySQL transactions exercise concurrent posting/close, deadlocks and retries. Opening TB balances and AR/AP party schedules tie. | Finance founder + reviewing accountant |
+| 5 · Billing, costs and reconciliation | Finance kernel and source stages. Advance/milestone/final invoicing, recognition, receipts, allocations, credit notes/refunds, supplier bills, expense approval, recurring requests, cash/bank import and close. | A complete service contract posts once per stage. Credit/partial settlement and reversal tests reconcile. End-to-end AP, bank reconciliation and period close pass. Immutable PDF and correction links reproduce history after a master-data change. | Finance founder |
+| 6 · Dashboard, reports and design acceptance | Posted and operational fixtures. All metric queries, report families, cohort logic, global search, alerts, both themes, tablet/mobile and PDF/XLSX output. | All required cards drill into matching records. Zero and forbidden data behave correctly. All reports in R8 export matching rows/totals at one cutoff. Financial statements tie using the golden ledger. WCAG/manual keyboard and branded multipage proof reviews pass. | Founders + brand owner |
+| 7 · Staging and production readiness | Prior local phases pass. Verify actual host, route baseline and public scripts. Confirm D1–D7. Exercise upgrades, backup/restore, rollback and access review on isolated staging. | Signed host compatibility and financial/tax policy, evidence of public-route parity, dated recovery drill meeting agreed RPO/RTO, working TLS/mail/private files and reviewed actual opening items. Record release authorization, operator, rollback owner and change window before production. | Hosting owner + finance founder + founders |
+
+## Dependencies and release order
+
+Phases 2 and 4 can begin after Phase 1 where team capacity allows. Quote drafting, manual line pricing, issuance and acceptance require a separate approved increment before project conversion. Phase 5 depends on phases 2–4. Phase 6 integrates all earlier results. Each phase includes permissions, input validation, tests and accessible states for its own screens. Financial writes stay disabled in incomplete environments. No production credentials are needed for local development.
+
+## Risk and decision register
+
+| Risk | Consequence | Decision or mitigation | Evidence needed |
+|---|---|---|---|
+| Existing `/admin` owner, host or root service-worker scope unknown | Route loss or same-origin access to ERP | Inventory with owner, stage route matrix, assess separate-origin alternative if needed | D4 and baseline comparison |
+| Sole finance founder absent or compromised | Posting stops or unauthorized authority | Named custody, protected recovery and atomic transfer with external verification | D1, simulated succession and revoked old access |
+| VAT, eInvoicing, recognition or official fields differ from proposed examples | Incorrect invoice or statement | Version policies and block unsupported production issuance | D2–D3, adviser sign-off and preserved samples |
+| Retry, close race or parallel collections | Duplicate entry or negative remaining balance | Source keys, lock order, settlement caps and one protected posting transaction | Independent connection tests and reconciliation |
+| CRM or employee scope leaks through search/exports/files | Private client details or company balances exposed | Authorize aggregates, objects and artifacts at use time | Role matrix including removed member and employee admin |
+| Document renderer, fonts or storage unavailable on target | Wrong brand, missing Arabic or failed PDFs | Verify native runtime, licensed fonts and isolated output. Persist source and retry one artifact | D4–D5, visual and restore proof |
+| Backups cover SQL but omit documents/keys | Restore appears healthy while evidence is missing | Common manifest, off-server encryption, separate key custody and timed restore | D7, complete drill evidence |
+| Work and financial metrics acquire divergent definitions | Founders see contradictory totals | One report query per metric with drill-down, as-of and cohort semantics | Reconciliation and dashboard fixture checks |
+
+## Review findings incorporated
+
+The plan assigns quote issuance and financial configuration to the seat, reserves protected identity changes outside routine administration, distinguishes accrual from collection, keeps a paid invoice's customer credit visible, preserves posted source snapshots, and treats PDF generation as retryable work. It also treats a browser origin shared with the public site as a deployment decision. Remaining business approvals are tracked in the [decision register](PRODUCT_REQUIREMENTS.md). Local plans must use synthetic choices until the relevant owner signs off.
