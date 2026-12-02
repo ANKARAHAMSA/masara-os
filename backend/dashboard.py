@@ -31,15 +31,5 @@ def snapshot(db):
         "expenses": money(6, "expenses"),
         "profit": format(Decimal(profit).scaleb(-2), ".2f"),
         "outstanding": money(6, "outstanding"),
-        "projects": values[(6, "projects")],
         "trend": trend,
-        # Labelled demonstration rows until the Phase 3 projects module exists.
-        "project_list": [
-            dict(name="Atlas Studio rollout", client="Atlas Studio (sample)",
-                 progress=76, status="On track", due="2026-07-12"),
-            dict(name="Northline document AI", client="Northline (sample)",
-                 progress=54, status="In progress", due="2026-07-20"),
-            dict(name="Forma Labs discovery", client="Forma Labs (sample)",
-                 progress=92, status="On track", due="2026-06-28"),
-        ],
     }

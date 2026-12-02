@@ -103,13 +103,13 @@ All are in [screenshots/phase2](screenshots/phase2/). Mobile and profile capture
 
 ## Limitations and open risks
 
-- **Data on the dashboard.** Finance, the Active projects card and pending approvals are demonstration or planned content. Projects become live in Phase 3. Finance becomes live only after the ledger phases.
+- **Data on the dashboard.** Finance, the Active projects card and pending approvals are demonstration or planned content. Projects become live in Phase 3 (done; see the [Phase 3 report](PHASE_3_COMPLETION.md)). Finance becomes live only after the ledger phases.
 - **Board interaction.** Pointer drag-and-drop uses native HTML drag events, which touch browsers do not fire. On touch screens and keyboards, use the per-card **Move** menu.
 - **Search.** It matches module names, lead and client names, contacts, emails and phones. It does not search the text of notes or files.
 - **Reminders.** Notifications appear in the app only. No email or WhatsApp is sent.
 - **Testing scope.** Accessibility was checked with keyboard paths and accessible names in Edge only. A screen-reader audit and cross-browser testing remain open.
 - **Local trust boundary (unchanged from Phase 1).** Anyone with the Windows account that owns `.local/private` can read the credentials, TLS key and database files. `scripts/start.ps1` and `scripts/local.py` reapply an ACL on that folder that grants only the account running setup. Run them from the same Windows account that should own the workspace.
-- **Upload storage.** Uploaded files are limited to TXT, PDF, PNG and JPEG up to 1 MiB, and are stored in MySQL. Virus scanning is not implemented.
+- **Upload storage.** Uploaded files are limited to TXT, PDF, PNG and JPEG up to 1 MiB, checked by signature and stored in MySQL. Each upload is scanned with the local Microsoft Defender command-line scanner (`MpCmdRun.exe`, 30-second limit) before storage. A detection rejects the file with HTTP 422, and an unavailable scanner refuses the upload with HTTP 503. *Corrected 3 December 2026: an earlier version of this report said scanning was not implemented.* Scanning depends on Defender being present and current on this Windows machine.
 
 ## File inventory
 
