@@ -16,7 +16,7 @@ Delivered with [Phase 5](PHASE_5_COMPLETION.md). Every metric is computed from M
 
 Also delivered: the company-wide dashboard billing card (invoiced and received this month, outstanding, overdue, open quotations, most overdue invoices, accepted-but-unbilled quotations, your drafts); a unified timeline per client, project or lead (CRM, meetings, project updates, documents and finance, filterable by source) under *Reports → Client & project timeline*; global search (Ctrl K) that now also finds quotations, invoices, receipts and credit notes; notification-bell items for overdue invoices, expiring or expired quotations, accepted-but-unbilled quotations and unapplied credit; quick actions *New quotation*, *New invoice* and *Record customer payment* in the Create menu.
 
-Cleanup: the planned placeholders for Quotations, Invoices and Reports are gone and navigation shows them as live. The demonstration dashboard snapshot was already retired in Phase 4. *Documents* remains honestly labelled as planned.
+Cleanup: the planned placeholders for Quotations, Invoices and Reports are gone and navigation shows them as live. The demonstration dashboard snapshot was already retired in Phase 4. *Documents* was completed in the final refinements.
 
 ## Rules
 

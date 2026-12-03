@@ -36,7 +36,7 @@ Safeguards: one atomic transaction per command under the finance lock; idempoten
 
 PDFs are printed by `scripts/print_pdf.mjs` (Node, Playwright, the local Microsoft Edge engine). The first PDF of an issued document is cached in `.local/documents/{id}.pdf` and its SHA-256 stored; later downloads return identical bytes.
 
-**Font:** Inter (SIL Open Font License, files in `backend/assets/fonts`) is embedded as a stand-in. The brand's own face is not bundled because its licence was not confirmed; replace the four TTFs once the founders supply licensed files. See [NOTICE](../backend/assets/fonts/NOTICE.txt).
+**Font:** DM Sans 400, 500, 600 and 700 (SIL Open Font License; files, licence and notice in `backend/assets/fonts/dm-sans`) are embedded in every document and PDF. The earlier Inter stand-in was removed in the final refinements.
 
 ## Migration
 
@@ -51,9 +51,8 @@ PDFs are printed by `scripts/print_pdf.mjs` (Node, Playwright, the local Microso
 
 ## Limitations and open risks
 
-- Client and project pickers list the first 100 records; a searchable picker is needed beyond that.
-- PDF output needs Node, Playwright and Edge on the host. Production hosting must provide a supported Chromium.
-- Inter is a stand-in font (see above). Arabic text is not typeset.
+- Resolved in the final refinements: client, lead, project and quotation pickers are searchable and paginated.
+- PDF output needs Node, Playwright and a Chromium engine (Edge on Windows, Playwright Chromium on Linux). Arabic text is not typeset.
 - Quotation revisions supersede the previous issued one; acceptance of a superseded revision is refused.
 - No email delivery. Documents are downloaded and sent by the founders.
 - Credit notes need the invoice to be issued; there are no standalone credit notes.

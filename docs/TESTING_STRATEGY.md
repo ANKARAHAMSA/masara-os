@@ -46,3 +46,7 @@ Close month one, reverse receipt B in month two and rerun both cutoffs. Month on
 ## Release evidence
 
 On each change run affected unit, integration and component checks. Before a phase exits, exercise the scenarios in its [acceptance gate](IMPLEMENTATION_ROADMAP.md). Before release run the entire suite on pinned runtime versions, record versions/commit, fixture seed, results, visual proofs, restore time and unresolved defects. Posting, finance isolation, public-route parity, missing financial evidence and failed restore are release blockers. Record noncritical limitations with an owner and agreed disposition. This document defines future tests. No application runtime exists in the inspected workspace.
+
+## Final refinements addendum
+
+The browser runner empties the test schema's finance books before each spec file, so specs are independent and may run in any order or alone. Added coverage: founder onboarding, authorization and retirement (`tests/test_founders.py`, plus the live `scripts/verify_founders.py`), the Documents hub (`tests/test_documents.py`, Documents steps in the billing and workspace specs), Linux PDF launch options and DM Sans embedding (`tests/test_pdf_platform.py`), company profile validation, a Playwright password-change walkthrough, and the searchable pickers inside the existing project, billing and workspace specs.
