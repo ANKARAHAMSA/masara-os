@@ -26,7 +26,7 @@ Cleanup: the planned placeholders for Quotations, Invoices and Reports are gone 
 
 ## Verification
 
-Same run as Phase 5: pytest 101 (6 report tests: every report on empty and populated books, golden figures 2,499.60 invoiced / 2,083.00 recognized / 1,416.60 cash / 666.40 outstanding, aging and notifications, exports, sales/team/subscription reports, timeline, search and authorization), Vitest 22, Playwright 12, TypeScript, ESLint and build. Screenshots: [phase6](screenshots/phase6/) (dashboard, revenue report, profit and loss, outstanding, timeline at 1440 and 390 px).
+Same run as Phase 5: pytest 101 (6 report tests: every report on empty and populated books, golden figures 2,499.60 invoiced / 2,083.00 recognized / 1,416.60 cash / 666.40 outstanding, aging and notifications, exports, sales/team/subscription reports, timeline, search and authorization), Vitest 22, Playwright 12, TypeScript, ESLint and build. Screenshots: [phase6](../screenshots/phase6/) (dashboard, revenue report, profit and loss, outstanding, timeline at 1440 and 390 px).
 
 ## Limitations
 

@@ -4,10 +4,10 @@
 
 ## What the reviewer can exercise
 
-1. Open the [private development credential file](../.local/private/development-founders.json) and sign in as Amir. The account menu shows his administrator designation. He can read the demo overview. A valid authenticated POST to the journal posting route returns 403 for him and the two ordinary founders. Nora holds the unique finance seat and receives 501 on that route because posting is unimplemented.
+1. Open the [private development credential file](../../../.local/private/development-founders.json) and sign in as Amir. The account menu shows his administrator designation. He can read the demo overview. A valid authenticated POST to the journal posting route returns 403 for him and the two ordinary founders. Nora holds the unique finance seat and receives 501 on that route because posting is unimplemented.
 2. Review June's labeled demo figures. Synthetic revenue of AED 48,600 less expenses of AED 21,400 produces net profit of AED 27,200. Outstanding invoices are AED 18,400. Six monthly observations feed the chart. Four sales stages total 28 potential leads. Counts and amounts come through the backend. The tasks, team events and reminder texts are illustrative backend fixtures.
 3. Switch the chart to its accessible data table. Search workspace destinations with Ctrl/Cmd K, open a planned module, return to the dashboard, review reminders, change theme or inspect/revoke personal sessions. Global search searches destinations. Quick actions operate on existing interface features.
-4. Sign out, revisit a protected URL, and verify redirection to login. For password recovery use the documented custodian-issued code and reset form. An administrator cannot mint a code, impersonate another user or grant a role from the browser. [Windows runbook](../README.md)
+4. Sign out, revisit a protected URL, and verify redirection to login. For password recovery use the documented custodian-issued code and reset form. An administrator cannot mint a code, impersonate another user or grant a role from the browser. [Windows runbook](../../../README.md)
 
 ## Verification evidence
 
@@ -23,10 +23,10 @@ Total automated cases: **30 passed, 0 failed**. The backend test client reports 
 
 | Browser size | Login | Dashboard |
 |---|---|---|
-| Desktop · 1440 × 960 | [Login](screenshots/login-desktop.png) | [Dashboard](screenshots/dashboard-desktop.png) |
-| Tablet · 820 × 1100 | [Login](screenshots/login-tablet.png) | [Dashboard](screenshots/dashboard-tablet.png) |
-| Mobile · 390 × 844 | [Login](screenshots/login-mobile.png) | [Dashboard](screenshots/dashboard-mobile.png) |
-| Desktop dark theme | — | [Dashboard](screenshots/dashboard-dark.png) |
+| Desktop · 1440 × 960 | [Login](../screenshots/login-desktop.png) | [Dashboard](../screenshots/dashboard-desktop.png) |
+| Tablet · 820 × 1100 | [Login](../screenshots/login-tablet.png) | [Dashboard](../screenshots/dashboard-tablet.png) |
+| Mobile · 390 × 844 | [Login](../screenshots/login-mobile.png) | [Dashboard](../screenshots/dashboard-mobile.png) |
+| Desktop dark theme | — | [Dashboard](../screenshots/dashboard-dark.png) |
 
 Images are full-page browser captures at the listed viewport dimensions. Visual review led to a tablet login layout adjustment, removal of unintended overlines on card labels and a capture wait for rendered login content.
 
@@ -43,15 +43,15 @@ Images are full-page browser captures at the listed viewport dimensions. Visual 
 
 | Location | Created or updated |
 |---|---|
-| Root | [.gitignore](../.gitignore), [AGENTS.md](../AGENTS.md), [README.md](../README.md), [alembic.ini](../alembic.ini), [requirements.in](../requirements.in), [requirements.txt](../requirements.txt). |
-| [backend](../backend/) | Package initializer, local configuration, MySQL metadata, security helpers, HTTP routes, dashboard projection, credential and demo seeding, recovery issuance. |
-| [migrations](../migrations/) | Alembic environment and revision template, frozen initial schema, 0001 foundation and 0002 single-use password recovery. |
-| [frontend](../frontend/) | Package manifest and lock, Vite/TypeScript/Tailwind/shadcn configuration, ESLint/Vitest/Playwright configuration and HTML entry. |
-| [frontend/src](../frontend/src/) | Workspace shell, login, recovery, sessions, overview cards, shared button and class utility, typed fetch/data functions, unit tests and responsive stylesheet. |
-| [frontend/public/brand](../frontend/public/brand/) | Six byte-for-byte copies of the official logo, mark, favicon and forest-sweep files. |
-| [scripts](../scripts/) | Windows start/stop, private MySQL bootstrap, HTTPS service, readiness probe and isolated browser-test runner. |
-| [tests](../tests/) and [frontend/e2e](../frontend/e2e/) | Backend fixtures, authorization/session/migration/recovery tests and Playwright viewport/workflow tests. |
-| [docs](./) | This review, updated phase status in the roadmap, and seven screenshots. |
+| Root | [.gitignore](../../../.gitignore), [AGENTS.md](../../../AGENTS.md), [README.md](../../../README.md), [alembic.ini](../../../alembic.ini), [requirements.in](../../../requirements.in), [requirements.txt](../../../requirements.txt). |
+| [backend](../../../backend/) | Package initializer, local configuration, MySQL metadata, security helpers, HTTP routes, dashboard projection, credential and demo seeding, recovery issuance. |
+| [migrations](../../../migrations/) | Alembic environment and revision template, frozen initial schema, 0001 foundation and 0002 single-use password recovery. |
+| [frontend](../../../frontend/) | Package manifest and lock, Vite/TypeScript/Tailwind/shadcn configuration, ESLint/Vitest/Playwright configuration and HTML entry. |
+| [frontend/src](../../../frontend/src/) | Workspace shell, login, recovery, sessions, overview cards, shared button and class utility, typed fetch/data functions, unit tests and responsive stylesheet. |
+| [frontend/public/brand](../../../frontend/public/brand/) | Six byte-for-byte copies of the official logo, mark, favicon and forest-sweep files. |
+| [scripts](../../../scripts/) | Windows start/stop, private MySQL bootstrap, HTTPS service, readiness probe and isolated browser-test runner. |
+| [tests](../../../tests/) and [frontend/e2e](../../../frontend/e2e/) | Backend fixtures, authorization/session/migration/recovery tests and Playwright viewport/workflow tests. |
+| [docs](../../) | This review, updated phase status in the roadmap, and seven screenshots. |
 | Ignored local state | Python runtime/environment, npm modules, caches, built SPA, dedicated database, synthetic credential files, TLS key/certificate and service logs. |
 
-The next approval concerns CRM and quotation workflows. Production hosting and financial-policy decisions remain in the [product decision register](PRODUCT_REQUIREMENTS.md).
+The next approval concerns CRM and quotation workflows. Production hosting and financial-policy decisions remain in the [product decision register](../../PRODUCT_REQUIREMENTS.md).

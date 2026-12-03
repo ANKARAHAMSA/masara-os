@@ -1,6 +1,6 @@
 # Phase 2 completion report · CRM, sales and redesigned shell
 
-**Review date · 3 December 2026.** Local development only. Nothing is deployed and the public Masara AI website is untouched. Sign in at [the local login](https://127.0.0.1:8443/admin/login) with an account from the private development credential file described in the [README](../README.md).
+**Review date · 3 December 2026.** Local development only. Nothing is deployed and the public Masara AI website is untouched. Sign in at [the local login](https://127.0.0.1:8443/admin/login) with an account from the private development credential file described in the [README](../../../README.md).
 
 ## What the reviewer can exercise
 
@@ -55,7 +55,7 @@ The browser test creates a lead from the global Create menu and checks that this
 | Pipeline overflowed the page on mobile. Visually-hidden card labels escaped the board's scroll container. | `.board` and `.table-scroll` are now containing blocks (`position: relative`). |
 | A second quick board move was silently rejected as stale and rolled back. | `PATCH /crm/leads/{id}` returns the new version. The board uses it for the next move. |
 | Every stage move also logged a redundant "Lead updated" event. | "Lead updated" now covers only fields without their own event (stage and owner have their own). |
-| Conversion marked every open follow-up done, including post-sale work such as "Call Dana about pilot dates". | Winning closes only the automatic "Lead follow-up" chase. Losing still closes everything, as documented in [Business workflows](BUSINESS_WORKFLOWS.md). |
+| Conversion marked every open follow-up done, including post-sale work such as "Call Dana about pilot dates". | Winning closes only the automatic "Lead follow-up" chase. Losing still closes everything, as documented in [Business workflows](../../BUSINESS_WORKFLOWS.md). |
 | Profile timelines showed "Founder" instead of the founder's name. | Profile detail now names actors and follow-up owners. |
 | On a profile, the generic page-header **Record meeting** duplicated the record's own button. | Header actions are hidden on profiles. |
 | The Create menu navigated away from the open record, so Cancel landed on the CRM overview. | Inside CRM the dialog opens over the current view. |
@@ -90,16 +90,16 @@ Downgrade is refused to protect data. Before applying, logical dumps of both sch
 
 ## Screenshots
 
-All are in [screenshots/phase2](screenshots/phase2/). Mobile and profile captures are full-page. The sidebar is sticky, so in full-page captures it ends at viewport height. Dialogs are captured at viewport size.
+All are in [screenshots/phase2](../screenshots/phase2/). Mobile and profile captures are full-page. The sidebar is sticky, so in full-page captures it ends at viewport height. Dialogs are captured at viewport size.
 
 | View | Captures |
 |---|---|
-| Dashboard | [1366](screenshots/phase2/dashboard-1366.png), [1440](screenshots/phase2/dashboard-1440.png), [1920](screenshots/phase2/dashboard-1920.png), [tablet 820](screenshots/phase2/dashboard-820.png), [mobile 390](screenshots/phase2/dashboard-390.png), [dark 1440](screenshots/phase2/dashboard-dark-1440.png), [dark 390](screenshots/phase2/dashboard-dark-390.png) |
-| Sidebar | [expanded](screenshots/phase2/sidebar-expanded-1440.png), [collapsed](screenshots/phase2/sidebar-collapsed-1440.png) |
-| CRM | [overview 1440](screenshots/phase2/crm-overview-1440.png), [overview 390](screenshots/phase2/crm-overview-390.png), [pipeline 1440](screenshots/phase2/pipeline-1440.png), [pipeline 390](screenshots/phase2/pipeline-390.png), [lead form 1440](screenshots/phase2/lead-form-1440.png), [lead form 390](screenshots/phase2/lead-form-390.png) |
-| Client profile | [1440](screenshots/phase2/client-profile-1440.png), [390](screenshots/phase2/client-profile-390.png), [timeline filtered](screenshots/phase2/client-timeline-1440.png), [dark](screenshots/phase2/client-profile-dark-1440.png) |
-| Regression set | [login and dashboard per device](screenshots/phase2/regression/) |
-| Before redesign | [desktop](screenshots/phase2/before-desktop.png), [mobile](screenshots/phase2/before-mobile.png) |
+| Dashboard | [1366](../screenshots/phase2/dashboard-1366.png), [1440](../screenshots/phase2/dashboard-1440.png), [1920](../screenshots/phase2/dashboard-1920.png), [tablet 820](../screenshots/phase2/dashboard-820.png), [mobile 390](../screenshots/phase2/dashboard-390.png), [dark 1440](../screenshots/phase2/dashboard-dark-1440.png), [dark 390](../screenshots/phase2/dashboard-dark-390.png) |
+| Sidebar | [expanded](../screenshots/phase2/sidebar-expanded-1440.png), [collapsed](../screenshots/phase2/sidebar-collapsed-1440.png) |
+| CRM | [overview 1440](../screenshots/phase2/crm-overview-1440.png), [overview 390](../screenshots/phase2/crm-overview-390.png), [pipeline 1440](../screenshots/phase2/pipeline-1440.png), [pipeline 390](../screenshots/phase2/pipeline-390.png), [lead form 1440](../screenshots/phase2/lead-form-1440.png), [lead form 390](../screenshots/phase2/lead-form-390.png) |
+| Client profile | [1440](../screenshots/phase2/client-profile-1440.png), [390](../screenshots/phase2/client-profile-390.png), [timeline filtered](../screenshots/phase2/client-timeline-1440.png), [dark](../screenshots/phase2/client-profile-dark-1440.png) |
+| Regression set | [login and dashboard per device](../screenshots/phase2/regression/) |
+| Before redesign | [desktop](../screenshots/phase2/before-desktop.png), [mobile](../screenshots/phase2/before-mobile.png) |
 
 ## Limitations and open risks
 
@@ -115,12 +115,12 @@ All are in [screenshots/phase2](screenshots/phase2/). Mobile and profile capture
 
 | Location | Created or updated |
 |---|---|
-| Root | [CLAUDE.md](../CLAUDE.md) (new; points to AGENTS.md), [AGENTS.md](../AGENTS.md) (approved scope), [PROJECT_STATUS.md](../PROJECT_STATUS.md) (new), [README.md](../README.md). |
-| [backend](../backend/) | `crm.py` (period metrics, structured stage history, overview/activity/CSV routes, enriched follow-ups, duplicate client hints, versioned edits), `crm_models.py`, `main.py` (period parameter, subscriptions route), `dashboard.py` (demo project list). |
-| [migrations](../migrations/) | `crm_v4.py` snapshot and `versions/0004_crm_completion.py`. |
-| [frontend/src](../frontend/src/) | New shell (`shell/`), dashboard (`dashboard/`), shared states (`components/ui/states.tsx`), module pages (`pages/Modules.tsx`), rewritten CRM workspace, editor, board and styles (`crm/`), `app.css`, `style.css`, `data.ts`, tests. |
-| [frontend/public/brand](../frontend/public/brand/) | Compact ivory and forest logos (byte copies from the brand kit). |
-| [frontend/e2e](../frontend/e2e/) | Rewritten workspace and CRM specs. |
-| [scripts](../scripts/) | `browser_tests.py` forwards Playwright arguments (for example a spec filter). |
-| [tests](../tests/) | `test_crm_phase2.py`; migration head assertion updated in `test_foundation.py`. |
-| [docs](./) | This report, product requirements, UI/UX, API, database and business-workflow updates, Phase 2 screenshots. |
+| Root | [CLAUDE.md](../../../CLAUDE.md) (new; points to AGENTS.md), [AGENTS.md](../../../AGENTS.md) (approved scope), [PROJECT_STATUS.md](../../../PROJECT_STATUS.md) (new), [README.md](../../../README.md). |
+| [backend](../../../backend/) | `crm.py` (period metrics, structured stage history, overview/activity/CSV routes, enriched follow-ups, duplicate client hints, versioned edits), `crm_models.py`, `main.py` (period parameter, subscriptions route), `dashboard.py` (demo project list). |
+| [migrations](../../../migrations/) | `crm_v4.py` snapshot and `versions/0004_crm_completion.py`. |
+| [frontend/src](../../../frontend/src/) | New shell (`shell/`), dashboard (`dashboard/`), shared states (`components/ui/states.tsx`), module pages (`pages/Modules.tsx`), rewritten CRM workspace, editor, board and styles (`crm/`), `app.css`, `style.css`, `data.ts`, tests. |
+| [frontend/public/brand](../../../frontend/public/brand/) | Compact ivory and forest logos (byte copies from the brand kit). |
+| [frontend/e2e](../../../frontend/e2e/) | Rewritten workspace and CRM specs. |
+| [scripts](../../../scripts/) | `browser_tests.py` forwards Playwright arguments (for example a spec filter). |
+| [tests](../../../tests/) | `test_crm_phase2.py`; migration head assertion updated in `test_foundation.py`. |
+| [docs](../../) | This report, product requirements, UI/UX, API, database and business-workflow updates, Phase 2 screenshots. |

@@ -1,6 +1,6 @@
 # Phase 4 completion report · Accounting, expenses, subscriptions and renewals
 
-**Review date · 3 December 2026.** Local development only. Nothing is deployed, and the public Masara AI website has not been changed. Additional software cost: **AED 0** (no new dependencies or services). Sign in at [the local login](https://127.0.0.1:8443/admin/login) with an account from the private development credential file described in the [README](../README.md). The finance seat holder is the account marked "Founder with the single finance seat".
+**Review date · 3 December 2026.** Local development only. Nothing is deployed, and the public Masara AI website has not been changed. Additional software cost: **AED 0** (no new dependencies or services). Sign in at [the local login](https://127.0.0.1:8443/admin/login) with an account from the private development credential file described in the [README](../../../README.md). The finance seat holder is the account marked "Founder with the single finance seat".
 
 The development database contains **no financial transactions**. The chart of accounts and expense categories are seeded as configuration. Every figure on the dashboard and on the Finance pages comes from posted journals, so everything reads AED 0.00 until the finance founder posts opening balances. The worked examples below ran only in the isolated test schema.
 
@@ -213,7 +213,7 @@ The browser suite resets only the finance tables of the **test** schema before i
 
 ## Visual review
 
-Captures are in [docs/screenshots/phase4](screenshots/phase4/) at 1440 and 390 px, with a dark-mode overview:
+Captures are in [docs/screenshots/phase4](../screenshots/phase4/) at 1440 and 390 px, with a dark-mode overview:
 
 - Finance overview, before and after posting.
 - Income form.

@@ -37,7 +37,7 @@ Completed 3 December 2026, local only. Nothing is deployed, the public website i
 | Founder authorization | pytest suite plus the live `verify_founders.py` run: all passed |
 | Responsive layouts | desktop, tablet and mobile captures for the dashboard, billing, settings and the new Documents screen |
 
-Screenshots: `docs/screenshots/phase5`, `phase6` (including `documents-1440.png` and `documents-390.png`). Phase 2–4 captures were restored to their reviewed versions.
+Screenshots: `docs/archive/screenshots/phase5`, `phase6` (including `documents-1440.png` and `documents-390.png`). Phase 2–4 captures were restored to their reviewed versions.
 
 ## Limitations and decisions for the founders
 

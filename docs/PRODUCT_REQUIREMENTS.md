@@ -103,4 +103,4 @@ Technical administration confers no financial editing authority. Local work uses
 | Project profitability | Paid AI integrations |
 | Secure password management, two-factor readiness, encrypted backups and recovery testing | |
 
-Scheduled renewals never create expenses or postings automatically. Estimated recurring costs stay separate from confirmed, finance-approved transactions. Estimated pipeline values are never revenue. The Phase 2 metric definitions are in the [Phase 2 report](PHASE_2_COMPLETION.md#metric-definitions).
+Scheduled renewals never create expenses or postings automatically. Estimated recurring costs stay separate from confirmed, finance-approved transactions. Estimated pipeline values are never revenue. The Phase 2 metric definitions are in the [Phase 2 report](archive/reports/PHASE_2_COMPLETION.md#metric-definitions).

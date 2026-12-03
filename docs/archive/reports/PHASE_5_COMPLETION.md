@@ -47,7 +47,7 @@ PDFs are printed by `scripts/print_pdf.mjs` (Node, Playwright, the local Microso
 - Pytest: 101 passed (84 earlier + 11 billing + 6 reports). Billing tests reconcile raw journal sums for a golden cycle (quotation 2,083.00, advance 416.60, final, payments), overpayment, credit note, refund, void, payment reversal, permissions, duplicate and concurrent payments, closed periods, immutability and snapshot freezing, PDF and escaping.
 - Vitest 22, Playwright 12 (all earlier specs plus `zbilling.spec.ts`), TypeScript, ESLint and the production build pass. Suites ran sequentially.
 - The browser workflow drives Lead → Enquiry → Quotation (live preview) → Acceptance → Project → advance invoice → payment → final invoice with advance applied → payment → Reports, and checks AED deltas: invoiced 3,250.00, revenue recognized 2,450.00, cash 2,450.00.
-- Screenshots: [phase5](screenshots/phase5/). Synthetic sample PDFs and previews (fictional client and bank): [samples](samples/), regenerated with `.venv\Scripts\python.exe scripts/sample_documents.py`.
+- Screenshots: [phase5](../screenshots/phase5/). Synthetic sample PDFs and previews (fictional client and bank): [samples](../../samples/), regenerated with `.venv\Scripts\python.exe scripts/sample_documents.py`.
 
 ## Limitations and open risks
 

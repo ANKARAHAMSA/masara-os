@@ -1,6 +1,6 @@
 # Phase 3 completion report · Projects and team management
 
-**Review date · 3 December 2026.** Local development only. Nothing is deployed and the public Masara AI website is untouched. Additional software cost: **AED 0** (no new dependencies or services). Sign in at [the local login](https://127.0.0.1:8443/admin/login) with an account from the private development credential file described in the [README](../README.md).
+**Review date · 3 December 2026.** Local development only. Nothing is deployed and the public Masara AI website is untouched. Additional software cost: **AED 0** (no new dependencies or services). Sign in at [the local login](https://127.0.0.1:8443/admin/login) with an account from the private development credential file described in the [README](../../../README.md).
 
 ## What the reviewer can exercise
 
@@ -91,16 +91,16 @@ Screenshots are in `docs/screenshots/phase3`. Review found and fixed:
 
 | View | Captures |
 |---|---|
-| Projects overview | [1440](screenshots/phase3/projects-overview-1440.png), [390](screenshots/phase3/projects-overview-390.png) |
-| Project form | [1440](screenshots/phase3/project-form-1440.png), [390](screenshots/phase3/project-form-390.png) |
-| Project profile | [1440](screenshots/phase3/project-profile-1440.png), [390](screenshots/phase3/project-profile-390.png), [timeline](screenshots/phase3/project-timeline-1440.png) |
-| Task board | [1440](screenshots/phase3/task-board-1440.png), [390](screenshots/phase3/task-board-390.png), [dark](screenshots/phase3/task-board-dark-1440.png) |
-| Task dialog | [1440](screenshots/phase3/task-detail-1440.png), [390](screenshots/phase3/task-detail-390.png) |
-| All tasks | [1440](screenshots/phase3/all-tasks-1440.png) |
-| My Workspace | [1440](screenshots/phase3/my-workspace-1440.png), [390](screenshots/phase3/my-workspace-390.png), [dark](screenshots/phase3/my-workspace-dark-1440.png) |
-| Weekly report | [1440](screenshots/phase3/weekly-report-1440.png), [390](screenshots/phase3/weekly-report-390.png) |
-| Team activity | [390](screenshots/phase3/team-activity-390.png) |
-| Dashboard with live projects | [1440](screenshots/phase3/dashboard-live-projects-1440.png) |
+| Projects overview | [1440](../screenshots/phase3/projects-overview-1440.png), [390](../screenshots/phase3/projects-overview-390.png) |
+| Project form | [1440](../screenshots/phase3/project-form-1440.png), [390](../screenshots/phase3/project-form-390.png) |
+| Project profile | [1440](../screenshots/phase3/project-profile-1440.png), [390](../screenshots/phase3/project-profile-390.png), [timeline](../screenshots/phase3/project-timeline-1440.png) |
+| Task board | [1440](../screenshots/phase3/task-board-1440.png), [390](../screenshots/phase3/task-board-390.png), [dark](../screenshots/phase3/task-board-dark-1440.png) |
+| Task dialog | [1440](../screenshots/phase3/task-detail-1440.png), [390](../screenshots/phase3/task-detail-390.png) |
+| All tasks | [1440](../screenshots/phase3/all-tasks-1440.png) |
+| My Workspace | [1440](../screenshots/phase3/my-workspace-1440.png), [390](../screenshots/phase3/my-workspace-390.png), [dark](../screenshots/phase3/my-workspace-dark-1440.png) |
+| Weekly report | [1440](../screenshots/phase3/weekly-report-1440.png), [390](../screenshots/phase3/weekly-report-390.png) |
+| Team activity | [390](../screenshots/phase3/team-activity-390.png) |
+| Dashboard with live projects | [1440](../screenshots/phase3/dashboard-live-projects-1440.png) |
 
 The captures come from the test schema, which accumulates sample projects across test runs; repeated names such as "Cedar website rebuild …" are test data.
 
@@ -122,11 +122,11 @@ The captures come from the test schema, which accumulates sample projects across
 
 | Location | Created or updated |
 |---|---|
-| Root | [AGENTS.md](../AGENTS.md), [PROJECT_STATUS.md](../PROJECT_STATUS.md), [README.md](../README.md). |
-| [backend](../backend/) | `projects.py` (new router: projects, members, milestones, tasks, comments, files, daily updates, time, activity, overview, search, weekly report, CSV), `projects_models.py` (new), `crm.py` (meetings link to projects), `crm_models.py`, `main.py` (router and live dashboard `delivery`), `dashboard.py` (demo projects removed). |
-| [migrations](../migrations/) | `projects_v5.py`, `runtime_v5.py`, `versions/0005_projects.py`. |
-| [scripts](../scripts/) | `local.py`: runtime grants for the new tables and the `migrate` mode. |
-| [frontend/src](../frontend/src/) | New `projects/` (API client, workspace, forms, task board, styles) and `workspace/MyWorkspace.tsx`. Updated `main.tsx`, `data.ts`, `shell/Shell.tsx` (Create, search, reminders), `dashboard/Dashboard.tsx`, `pages/Modules.tsx` (Reports), `app.css`, `data.test.ts`. |
-| [frontend/e2e](../frontend/e2e/) | `projects.spec.ts` (new). |
-| [tests](../tests/) | `test_projects.py` (new); migration head assertion in `test_foundation.py`. |
-| [docs](./) | This report, the Phase 2 report correction, API and database design updates, Phase 3 screenshots. |
+| Root | [AGENTS.md](../../../AGENTS.md), [PROJECT_STATUS.md](../../../PROJECT_STATUS.md), [README.md](../../../README.md). |
+| [backend](../../../backend/) | `projects.py` (new router: projects, members, milestones, tasks, comments, files, daily updates, time, activity, overview, search, weekly report, CSV), `projects_models.py` (new), `crm.py` (meetings link to projects), `crm_models.py`, `main.py` (router and live dashboard `delivery`), `dashboard.py` (demo projects removed). |
+| [migrations](../../../migrations/) | `projects_v5.py`, `runtime_v5.py`, `versions/0005_projects.py`. |
+| [scripts](../../../scripts/) | `local.py`: runtime grants for the new tables and the `migrate` mode. |
+| [frontend/src](../../../frontend/src/) | New `projects/` (API client, workspace, forms, task board, styles) and `workspace/MyWorkspace.tsx`. Updated `main.tsx`, `data.ts`, `shell/Shell.tsx` (Create, search, reminders), `dashboard/Dashboard.tsx`, `pages/Modules.tsx` (Reports), `app.css`, `data.test.ts`. |
+| [frontend/e2e](../../../frontend/e2e/) | `projects.spec.ts` (new). |
+| [tests](../../../tests/) | `test_projects.py` (new); migration head assertion in `test_foundation.py`. |
+| [docs](../../) | This report, the Phase 2 report correction, API and database design updates, Phase 3 screenshots. |
