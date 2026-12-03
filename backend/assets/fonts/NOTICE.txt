@@ -1,0 +1,4 @@
+Inter (Regular, Medium, SemiBold, Bold) is distributed under the SIL Open Font License 1.1
+(https://openfontlicense.org). It is embedded in generated PDFs as a stand-in for the Masara brand
+typeface, whose licence has not been confirmed. Replace these files with licensed brand fonts when
+available. Fonts must not be bundled without a confirmed licence.
