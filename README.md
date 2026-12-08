@@ -41,6 +41,22 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\start.ps1
 
 Rebuild with `npm.cmd run build` in `frontend` after editing UI sources. The HTTPS service serves the build at `/admin/*` and the API at `/api/erp/v1/*`. No public-site files or proxy rules are needed for local use.
 
+## Set up, start and stop on macOS or Linux
+
+The application is cross-platform; only the launch scripts differ. You need Python 3.12 (through uv), Node 24 with npm, uv and MySQL Server 8.0. On macOS: `brew install uv node mysql@8.0`. `scripts/local.py` finds Homebrew's keg-only `mysqld` automatically; set `MASARA_MYSQLD` to use another one. Run from the repository root:
+
+```bash
+uv venv --python 3.12 .venv
+uv pip sync --python .venv/bin/python requirements.txt
+(cd frontend && npm ci && npm run build)
+scripts/start.sh      # database, migrations, seed and HTTPS server
+scripts/stop.sh
+```
+
+`start.sh` and `stop.sh` do what the PowerShell scripts do, and the same URL, ports and `.local` layout apply. In the commands elsewhere in this file, replace `.venv\Scripts\python.exe` with `.venv/bin/python`. `.local/private` is restricted to your user with mode 0700 instead of an ACL.
+
+Attachment uploads fail closed without a virus scanner: install ClamAV (`brew install clamav`, then configure and start `clamd`) or point `MASARA_SCANNER` at a scanner command. PDF rendering and the browser tests use Playwright's Chromium on these systems. Install it once with `npx playwright-core install chromium` in `frontend`. Set `MASARA_PDF_BROWSER_PATH` or `MASARA_PDF_CHANNEL` to use an installed browser, and `MASARA_BROWSER_CHANNEL` (for example `chrome`) for the browser specs.
+
 ## Database, configuration and migration
 
 Private MySQL listens on `127.0.0.1:33317`. The development and test schemas are `masara_phase1_development` and `masara_phase1_test`. Each has distinct runtime and migration credentials. Configuration rejects other environment names, takes no external database URL and fixes the host and port. Runtime credentials can read user metadata and append audit events. They cannot update user privileges, change the finance seat or alter audit history.
@@ -70,7 +86,7 @@ The command prints the private handoff file path. Give its contents only to that
 
 ## Verify locally
 
-Run these after initial setup with the dedicated MySQL instance running. Browser tests start and stop their own HTTPS server on port 8444. Keep backend and browser suites sequential because both manage isolated test fixtures. To run one browser spec, pass Playwright arguments through the runner from `frontend`, for example `..\.venv\Scripts\python.exe ..\scripts\browser_tests.py crm.spec`.
+Run these after initial setup with the dedicated MySQL instance running. Browser tests start and stop their own HTTPS server on port 8444. Keep backend and browser suites sequential because both manage isolated test fixtures. To run one browser spec, pass its name after `--` from `frontend`, for example `npm run e2e -- crm.spec`. This works on Windows, macOS and Linux. The browser specs run in Edge on Windows and in Playwright's Chromium elsewhere.
 
 ```powershell
 .venv\Scripts\python.exe -m pytest -q
